@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Daniele ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:black;
+    overflow:hidden;
+    color:white;
+}
+
+/* Fundo RGB */
+body::before{
+    content:"";
+    position:absolute;
+    width:300%;
+    height:300%;
+    background:linear-gradient(45deg,red,pink,purple,blue,red);
+    animation:bg 8s linear infinite;
+    z-index:-3;
+}
+
+@keyframes bg{
+    100%{transform:rotate(360deg);}
+}
+
+/* Letreiro LCD */
+.letreiro{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:70px;
+    background:#111;
+    border-bottom:3px solid #00ff00;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    z-index:10;
+    box-shadow:0 0 20px #00ff00;
+}
+
+.letreiro span{
+    color:#00ff00;
+    font-size:38px;
+    font-family:monospace;
+    font-weight:bold;
+    white-space:nowrap;
+    animation:rolar 12s linear infinite;
+    text-shadow:0 0 8px #00ff00;
+}
+
+@keyframes rolar{
+    0%{transform:translateX(100%);}
+    100%{transform:translateX(-100%);}
+}
+
+/* Coração */
+.heart{
+    position:absolute;
+    width:250px;
+    height:250px;
+    background:red;
+    transform:rotate(-45deg);
+    opacity:0.35;
+    z-index:-2;
+}
+
+.heart:before,
+.heart:after{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    background:red;
+    border-radius:50%;
+}
+
+.heart:before{
+    top:-125px;
+}
+
+.heart:after{
+    left:125px;
+}
+
+/* Caixa */
+.container{
+    background:rgba(0,0,0,0.65);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    max-width:350px;
+}
+
+h1{
+    color:#ff69b4;
+    margin-bottom:20px;
+}
+
+#mensagem{
+    font-size:22px;
+    min-height:120px;
+    margin-bottom:20px;
+}
+
+button{
+    padding:15px 25px;
+    border:none;
+    border-radius:15px;
+    background:#ff1493;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="letreiro">
+<span>DANIELE ❤️ DANIELE ❤️ DANIELE ❤️ DANIELE ❤️</span>
+</div>
+
+<div class="heart"></div>
+
+<div class="container">
+    <h1>Para Daniele ❤️</h1>
+    <div id="mensagem">Clique no botão</div>
+    <button onclick="novaMensagem()">❤️ Ver Mensagem</button>
+</div>
+
+<script>
+const mensagens = [
+"Daniele, você ilumina meus dias ❤️",
+"Seu sorriso é lindo demais ✨",
+"Você é especial pra mim 💖",
+"Cada momento com você vale muito 🌹",
+"Você faz tudo ficar melhor ❤️",
+"Te admiro muito 💕",
+"Você é incrível ✨",
+"Daniele, você é única ❤️"
+];
+
+function novaMensagem(){
+    let aleatoria = Math.floor(Math.random()*mensagens.length);
+    document.getElementById("mensagem").innerText = mensagens[aleatoria];
+}
+</script>
+
+</body>
+</html>
